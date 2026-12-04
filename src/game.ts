@@ -3,7 +3,7 @@ import { Sim, RAPIER, GROUP_PLAYER, GROUP_PROJ, GRAVITY } from './sim.ts';
 import type { Piece, SimHooks } from './sim.ts';
 import { STAGES } from './stages.ts';
 import type { StageDef } from './stages.ts';
-import { TOOLS, UPGRADES, upgradeCost, powerMul, incomeMul, speedMul, yen } from './data.ts';
+import { TOOLS, UPGRADES, upgradeCost, powerMul, incomeMul, speedMul } from './data.ts';
 import { loadSave, saveSoon, resetSave, defaultSave } from './save.ts';
 import type { SaveData } from './save.ts';
 import { FX } from './fx.ts';
@@ -713,7 +713,7 @@ export class Game implements GameApi {
     this.persist();
     const i = STAGES.findIndex((s) => s.id === this.stageId);
     const next = STAGES[i + 1];
-    let html = `クリアボーナス <b>+${yen(bonus)}</b>`;
+    let html = `クリアボーナス <b><i class="coin"></i>+${Math.floor(bonus).toLocaleString('ja-JP')}</b>`;
     if (first && next) html += `<br>🔓 新ステージ「${next.icon} ${next.name}」が解放されました!`;
     else if (first) html += '<br>🏆 いまのところ最後のステージです。';
     this.clearTimer = 1.6;
@@ -767,7 +767,7 @@ export class Game implements GameApi {
         const v = new THREE.Vector3(b.x / b.sum, b.y / b.sum, b.z / b.sum).project(this.camera);
         if (v.z < 1) {
           const sx = (v.x * 0.5 + 0.5) * innerWidth, sy = (-v.y * 0.5 + 0.5) * innerHeight;
-          this.ui.pop(Math.max(50, Math.min(innerWidth - 50, sx)), Math.max(110, Math.min(innerHeight - 160, sy)), '+' + yen(b.sum), b.sum > 1000);
+          this.ui.pop(Math.max(50, Math.min(innerWidth - 50, sx)), Math.max(110, Math.min(innerHeight - 160, sy)), b.sum, b.sum > 1000);
           this.audio.coin(Math.ceil(Math.log10(b.sum + 1)));
         }
       }

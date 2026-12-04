@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1b2230" />
   <title>ぶっ壊しタウン 3D</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><ellipse cx='32' cy='36' rx='28' ry='26' fill='%239a5f12'/><circle cx='32' cy='30' r='28' fill='%23ffc928' stroke='%238a5410' stroke-width='3'/><circle cx='32' cy='30' r='21' fill='%23ffe36b' stroke='%23e29a14' stroke-width='3'/><g fill='none' stroke='%23b8730c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'><path d='M22 17 L32 31 L42 17 M32 31 V46 M23 35 H41 M23 41 H41'/></g><path d='M14 22 A19 19 0 0 1 27 11' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' opacity='.85'/></svg>" />
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -12,7 +13,7 @@
   <!-- HUD -->
   <div id="hud">
     <div id="top">
-      <div id="moneyBox"><span class="lbl">所持金</span><span id="money">¥0</span></div>
+      <div id="moneyBox"><span class="lbl">所持金</span><div class="row2"><i class="coin lg"></i><span id="money">0</span></div></div>
       <div id="stageBox">
         <div id="stageName">机</div>
         <div id="bar"><div id="barFill"></div><span id="barText">0%</span></div>
@@ -40,7 +41,7 @@
   <div id="shop" class="modal hidden">
     <div class="panel">
       <div class="panelHead">
-        <div id="shopMoney">¥0</div>
+        <div id="shopMoney"><i class="coin lg"></i><span id="shopMoneyNum">0</span></div>
         <div class="tabs">
           <button data-tab="tools" class="tab on">🔨 道具</button>
           <button data-tab="ups" class="tab">⬆️ 強化</button>

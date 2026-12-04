@@ -1,4 +1,4 @@
-import { TOOLS, UPGRADES, upgradeCost, yen } from './data.ts';
+import { TOOLS, UPGRADES, upgradeCost } from './data.ts';
 import { STAGES } from './stages.ts';
 import type { SaveData } from './save.ts';
 
@@ -12,6 +12,7 @@ export interface GameApi {
   stageId: string;
 }
 
+const num = (n: number) => Math.floor(n).toLocaleString('ja-JP');
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export class UI {
@@ -63,11 +64,11 @@ export class UI {
     if (this.shownMoney !== this.targetMoney) {
       const diff = this.targetMoney - this.shownMoney;
       this.shownMoney += Math.abs(diff) < 1 ? diff : diff * Math.min(1, dt * 10);
-      $('money').textContent = yen(this.shownMoney);
-      if (this.shopOpen) $('shopMoney').textContent = yen(this.targetMoney);
+      $('money').textContent = num(this.shownMoney);
+      if (this.shopOpen) $('shopMoneyNum').textContent = num(this.targetMoney);
     }
   }
-  snapMoney(n: number) { this.shownMoney = this.targetMoney = n; $('money').textContent = yen(n); }
+  snapMoney(n: number) { this.shownMoney = this.targetMoney = n; $('money').textContent = num(n); }
 
   private lastProg = -1;
   setProgress(p: number) {
@@ -89,10 +90,10 @@ export class UI {
     this.hintTimer = window.setTimeout(() => h.classList.remove('show'), sec * 1000);
   }
 
-  pop(x: number, y: number, text: string, big = false) {
+  pop(x: number, y: number, amount: number, big = false) {
     const el = document.createElement('div');
     el.className = 'pop';
-    el.textContent = text;
+    el.innerHTML = `<i class="coin"></i>+${num(amount)}`;
     el.style.left = x + 'px';
     el.style.top = y + 'px';
     if (big) el.style.fontSize = '30px';
@@ -137,7 +138,7 @@ export class UI {
 
   renderShop() {
     const s = this.api.save;
-    $('shopMoney').textContent = yen(s.money);
+    $('shopMoneyNum').textContent = num(s.money);
     document.querySelectorAll<HTMLButtonElement>('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === this.tab));
     const body = $('shopBody');
     body.innerHTML = '';
@@ -148,10 +149,11 @@ export class UI {
       c.appendChild(btn);
       body.appendChild(c);
     };
-    const button = (label: string, cls: string, fn: () => void) => {
+    const button = (label: string, cls: string, fn: () => void, price?: number) => {
       const b = document.createElement('button');
       b.className = 'btn ' + cls;
-      b.textContent = label;
+      if (price !== undefined) b.innerHTML = `<i class="coin"></i>${num(price)}`;
+      else b.textContent = label;
       b.onclick = fn;
       return b;
     };
@@ -162,7 +164,7 @@ export class UI {
         const eq = s.equipped === t.id;
         let b: HTMLButtonElement;
         if (owned) b = button(eq ? '装備中' : '装備する', eq ? 'have' : '', () => { this.api.equip(t.id); this.renderShop(); });
-        else b = button(yen(t.price), 'buy' + (s.money >= t.price ? '' : ' cant'), () => { this.api.buyTool(t.id); this.renderShop(); });
+        else b = button('', 'buy' + (s.money >= t.price ? '' : ' cant'), () => { this.api.buyTool(t.id); this.renderShop(); }, t.price);
         card(t.icon, t.name, t.desc + `(クールダウン ${t.cooldown}秒)`, '', b);
       }
     } else if (this.tab === 'ups') {
@@ -170,7 +172,7 @@ export class UI {
         const lv = s.up[u.id];
         const maxed = lv >= u.max;
         const cost = upgradeCost(u, lv);
-        const b = maxed ? button('MAX', 'have', () => {}) : button(yen(cost), 'buy' + (s.money >= cost ? '' : ' cant'), () => { this.api.buyUpgrade(u.id); this.renderShop(); });
+        const b = maxed ? button('MAX', 'have', () => {}) : button('', 'buy' + (s.money >= cost ? '' : ' cant'), () => { this.api.buyUpgrade(u.id); this.renderShop(); }, cost);
         card(u.icon, u.name, u.desc, `Lv.${lv}  ${u.effect(lv)}${maxed ? '' : ' → ' + u.effect(lv + 1)}`, b);
       }
     } else {

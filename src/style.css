@@ -114,3 +114,10 @@ kbd { background: #2a3347; color: #fff; border-radius: 5px; padding: 1px 6px; fo
 .foot { margin-top: 12px; font-size: 11px; color: var(--muted); text-align: center; }
 .foot a { color: var(--muted); }
 #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #cfe8f7; font-weight: 900; font-size: 20px; z-index: 20; }
+
+/* マネー専用アイコン(金貨) */
+.coin { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><ellipse cx='32' cy='36' rx='28' ry='26' fill='%239a5f12'/><circle cx='32' cy='30' r='28' fill='%23ffc928' stroke='%238a5410' stroke-width='3'/><circle cx='32' cy='30' r='21' fill='%23ffe36b' stroke='%23e29a14' stroke-width='3'/><g fill='none' stroke='%23b8730c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'><path d='M22 17 L32 31 L42 17 M32 31 V46 M23 35 H41 M23 41 H41'/></g><path d='M14 22 A19 19 0 0 1 27 11' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' opacity='.85'/></svg>") center / contain no-repeat; }
+.coin.lg { width: 30px; height: 30px; vertical-align: middle; margin-right: 6px; }
+#money, #shopMoney { display: inline-flex; align-items: center; }
+#moneyBox .row2 { display: flex; align-items: center; }
+.btn.buy .coin { width: 1em; height: 1em; margin-right: 3px; vertical-align: -0.12em; }
